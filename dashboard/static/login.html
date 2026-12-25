@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Latoel Nexus</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg:         #00060a;
+      --card:       rgba(0, 212, 255, 0.04);
+      --border:     rgba(0, 212, 255, 0.18);
+      --accent:     #00d4ff;
+      --accent-btn: #00d4ff;
+      --adim:       rgba(0, 212, 255, 0.12);
+      --text:       #d8f8ff;
+      --muted:      #8aa6b3;
+    }
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card {
+      width: 340px;
+      padding: 44px 36px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      text-align: center;
+    }
+    .logo {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 5px;
+      margin-bottom: 6px;
+    }
+    .logo em { color: var(--accent); font-style: normal; }
+    .sub {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.55;
+      margin-bottom: 28px;
+    }
+    .key-wrap {
+      position: relative;
+      margin-bottom: 16px;
+    }
+    .key-input {
+      width: 100%;
+      padding: 18px 14px;
+      background: rgba(255,255,255,0.05);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      color: var(--text);
+      font-size: 30px;
+      font-weight: 700;
+      font-family: 'Courier New', monospace;
+      text-align: center;
+      letter-spacing: 10px;
+      text-transform: uppercase;
+      outline: none;
+      transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
+      caret-color: var(--accent);
+    }
+    .key-input::placeholder {
+      color: rgba(138,166,179,0.72);
+      letter-spacing: 6px;
+      font-size: 20px;
+    }
+    .key-input:focus {
+      border-color: var(--accent);
+      background: var(--adim);
+      box-shadow: 0 0 0 3px rgba(0,212,255,0.14);
+    }
+    .err {
+      font-size: 12px;
+      color: #f87171;
+      min-height: 18px;
+      margin-bottom: 14px;
+    }
+    .btn {
+      width: 100%;
+      min-height: 44px;
+      padding: 14px;
+      background: var(--accent-btn);
+      color: #00060a;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+    .btn:hover  { opacity: 0.9; }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.55; cursor: wait; }
+    .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    @keyframes shake {
+      0%,100% { transform: translateX(0); }
+      20%,60% { transform: translateX(-7px); }
+      40%,80% { transform: translateX(7px); }
+    }
+    .shake { animation: shake 0.35s ease; }
+    .voice-note {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 20px;
+      line-height: 1.6;
+      text-align: left;
+    }
+    .voice-note code {
+      background: rgba(255,255,255,0.07);
+      padding: 1px 4px;
+      border-radius: 3px;
+      font-family: 'Courier New', monospace;
+      font-size: 11px;
+    }
+    #reconnecting {
+      display: none;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 16px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="card">
+    <div class="logo"><em>LATOEL</em> NEXUS</div>
+    <div class="sub">Akses Jarak Jauh</div>
+    <p id="reconnecting">Menyambungkan ulang…</p>
+    <p class="hint">Tekan <strong style="color:var(--text)">Remote Control</strong> di aplikasi desktop Latoel Nexus untuk mendapatkan kode QR atau kunci sesi.</p>
+    <div class="key-wrap">
+      <input class="key-input" id="key" type="text" maxlength="6"
+             autocomplete="off" autocorrect="off" spellcheck="false"
+             placeholder="· · · · · ·" aria-label="Kunci sesi 6 karakter">
+    </div>
+    <div class="err" id="err" role="alert"></div>
+    <button class="btn" id="login-btn" onclick="doLogin()">HUBUNGKAN</button>
+    <p class="voice-note">
+      <strong style="color:var(--text)">Perintah suara (HTTP):</strong> buka
+      <code>chrome://flags</code> di ponsel, cari
+      <code>Insecure origins treated as secure</code>, tambahkan URL Latoel Nexus, lalu Relaunch.
+    </p>
+  </div>
+
+  <script>
+    // Try auto-reconnect with stored device token (set on first QR login)
+    (async function() {
+      const devTok = localStorage.getItem('jarvis_device_token');
+      if (!devTok) return;
+      document.getElementById('reconnecting').style.display = 'block';
+      try {
+        const r = await fetch('/api/device-login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ device_token: devTok }),
+        });
+        const d = await r.json();
+        if (d.ok && d.token) {
+          sessionStorage.setItem('jarvis_key', d.key);
+          sessionStorage.setItem('jarvis_token', d.token);
+          location.replace('/');
+          return;
+        }
+      } catch (_) {}
+      // Device token rejected (server restarted) — clear it and show normal form
+      localStorage.removeItem('jarvis_device_token');
+      document.getElementById('reconnecting').style.display = 'none';
+    })();
+
+    const inp = document.getElementById('key');
+    const loginBtn = document.getElementById('login-btn');
+    let _loggingIn = false;
+    inp.focus();
+
+    inp.addEventListener('input', () => {
+      const raw = inp.value.toUpperCase();
+      const cleaned = raw.replace(/0/g, 'O').replace(/1/g, 'I').replace(/[^A-Z2-9]/g, '');
+      inp.value = cleaned;
+      if (raw !== cleaned && raw.replace(/[^A-Z0-9]/g, '') !== raw) {
+        document.getElementById('err').textContent = 'Hanya huruf A-Z dan angka 2-9 yang diizinkan.';
+      } else if (document.getElementById('err').textContent.startsWith('Hanya huruf')) {
+        document.getElementById('err').textContent = '';
+      }
+      if (inp.value.length === 6) doLogin();
+    });
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+
+    async function doLogin() {
+      if (_loggingIn) return;
+      const key = inp.value.trim();
+      if (key.length < 6) { shake(); return; }
+      _loggingIn = true;
+      loginBtn.disabled = true;
+      loginBtn.textContent = 'MENGHUBUNGKAN…';
+      document.getElementById('err').textContent = '';
+      let data;
+      try {
+        const r = await fetch('/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ pin: key })
+        });
+        data = await r.json();
+      } catch (e) {
+        document.getElementById('err').textContent = 'Gagal terhubung ke server';
+        shake();
+        _loggingIn = false;
+        loginBtn.disabled = false;
+        loginBtn.textContent = 'HUBUNGKAN';
+        return;
+      }
+      if (data.ok && data.token) {
+        sessionStorage.setItem('jarvis_key', key);
+        sessionStorage.setItem('jarvis_token', data.token);
+        location.href = '/';
+      } else {
+        inp.focus();
+        inp.select();
+        document.getElementById('err').textContent = 'Kunci tidak valid atau sudah kedaluwarsa';
+        shake();
+        _loggingIn = false;
+        loginBtn.disabled = false;
+        loginBtn.textContent = 'HUBUNGKAN';
+      }
+    }
+
+    function shake() {
+      const c = document.getElementById('card');
+      c.classList.remove('shake');
+      void c.offsetWidth;
+      c.classList.add('shake');
+    }
+  </script>
+</body>
+</html>

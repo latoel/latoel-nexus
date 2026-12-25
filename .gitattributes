@@ -1,0 +1,46 @@
+# Normalisasi akhir baris: teks = LF di repositori, checkout Windows = CRLF
+* text=auto
+
+# Skrip Windows wajib CRLF agar cmd.exe tidak salah membawa argumen
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Skrip shell wajib LF
+*.sh text eol=lf
+
+# Biner — jangan pernah diubah/dinormalisasi
+*.exe binary
+*.dll binary
+*.pyd binary
+*.ico binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.mp4 binary
+*.webm binary
+*.wav binary
+*.mp3 binary
+*.ogg binary
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary
+*.task binary
+*.obj binary
+*.onnx binary
+*.tflite binary
+*.db binary
+*.zip binary
+
+# Berkas besar yang dihitung/di-diff sebagai teks tetap dianggap biner
+whatsapp-bridge/whatsapp-bridge.exe binary
+plugins/xlsx.full.min.js linguist-vendored
+models/** linguist-generated
+docs/images/** linguist-documentation
+references/** linguist-documentation
+
+# Bahasa yang dihitung GitHub: dokumentasi dan aset tidak mendominasi statistik
+*.md linguist-documentation

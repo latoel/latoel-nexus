@@ -1,0 +1,18 @@
+{
+  "_comment": "Kalimat yang diminta plugin berdasarkan kunci (core/i18n.t). Kuncinya sama dengan locales/en.json; tambahkan kunci di sini saat plugin mulai menggunakannya.",
+  "confirm.build_code": "Tulis kode dan jalankan di komputer ini",
+  "confirm.call": "Telepon {to} di WhatsApp",
+  "confirm.dev_project": "Bangun proyek dan jalankan di komputer ini (mungkin menginstal paket)",
+  "confirm.run_code": "Jalankan kode di komputer ini: {name}",
+  "confirm.screen_step_irreversible": "Langkah di layar yang tidak dapat dibatalkan",
+  "confirm.send_email": "Kirim email ke {to}",
+  "ui.log.online": "{name} aktif.",
+  "ui.log.online_sleeping": "{name} aktif — mode tidur. Ucapkan “{phrase}” untuk membangunkan saya.",
+  "confirm.screen_step": "Langkah berikutnya di layar",
+  "ui.lock.locked": "TERKUNCI",
+  "ui.lock.other_way": "Buka kunci dengan cara lain",
+  "ui.lock.licence_hint": "PIN buka kunci Anda",
+  "ui.lock.unlock": "BUKA KUNCI",
+  "ui.lock.wrong": "PIN buka kunci salah.",
+  "ui.lock.wait": "Terlalu banyak percobaan. Coba lagi dalam {seconds} detik."
+}

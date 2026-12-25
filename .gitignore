@@ -1,0 +1,91 @@
+# ── MARK LVIII — what never belongs in the repository ──────────────────────────
+# Everything listed here is created by the app on first run. A fresh clone with
+# none of it present boots straight to the setup screen, which is the intended
+# first experience — so nothing here needs to be committed, and some of it must
+# never be.
+
+# ── Secrets. Committing any of these publishes them. ──────────────────────────
+# your Gemini API key, plus per-plugin credentials
+config/api_keys.json
+# the dashboard's TLS private key and certificate
+config/certs/
+# a LINKED WhatsApp session — committing it hands somebody your WhatsApp account
+config/whatsapp_web/
+# Google OAuth tokens (Gmail / Calendar plugins)
+**/token*.json
+# Google OAuth client secrets
+**/client_secret*.json
+*credentials*.json
+.env
+.env.*
+
+# ── Personal data the assistant accumulates about you ─────────────────────────
+memory/long_term.json
+memory/*.db
+
+# ── Python build noise ────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# ── Virtual environments ──────────────────────────────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+
+# ── Editors and operating systems ─────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Runtime output ────────────────────────────────────────────────────────────
+*.log
+logs/
+downloads/
+screenshots/
+
+# ── Studio Motion Grafis: proyek Remotion bawaan (studio_motion_remotion) ─────
+# Dependensi npm dan aset kelolaan plugin (foto liputan + narasi TTS) bersifat
+# lokal per mesin / per job — tidak pernah ikut ke repositori.
+studio_motion_remotion/node_modules/
+studio_motion_remotion/public/assets/
+studio_motion_remotion/public/audio/
+
+# ── Local outputs, briefs, and diagnostic scripts ─────────────────────────────
+reports/*.html
+config/project_briefs/
+Dashboard_Output/
+05_Video_Hasil/
+_check_internet.ps1
+_check_js.ps1
+_check_pkgs.py
+
+# ── Backups, temporary config files, and local WhatsApp session store ─────────
+*.broken-*
+*.tmp
+*.bak
+*.bak_*
+whatsapp-bridge/store/
+
+# ── Latoel Nexus: personal state, backups, and local workspace files ──────────
+# These are user-specific or machine-specific and must never be uploaded.
+_backup_fresh_reset/
+_backup_modul_dinas/
+*.code-workspace
+memory/tasks/
+memory/routines.json
+memory/*.db-shm
+memory/*.db-wal
+cloud_state/weather_cache.json
+# Laporan audit lokal & output dokumen pengguna
+AUDIT_*.md
+Documents/

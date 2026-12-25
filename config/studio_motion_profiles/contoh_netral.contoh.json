@@ -1,0 +1,19 @@
+{
+  "_keterangan": "Contoh profil/preset OPSIONAL plugin studio_motion_grafis. Salin ke folder tugas lalu isi parameter profil=<path file ini>, atau tulis inline sebagai objek 'profil' di remotion_manifest.json. Semua aset opsional: yang tidak ada dilewati tanpa menggagalkan render. Tanpa profil pun video tetap netral.",
+  "nama": "Contoh Brand Saya",
+  "instansi": "Nama Instansi / Usaha / Kanal",
+  "kanal": "contoh.go.id | @contoh",
+  "kategori": "EDUKASI",
+  "tema_warna": "studio_motion",
+  "remotion_project_path": "",
+  "komposisi": { "reels": "StudioMotionReels", "feed": "StudioMotionFeed" },
+  "logo_atas": "aset/logo_atas.png",
+  "logo_bawah": "aset/logo_bawah.png",
+  "logo_penutup": "aset/logo_penutup.png",
+  "penutup_baris": ["Nama Instansi / Usaha", "Baris Kedua (opsional)"],
+  "monogram": "CB",
+  "sfx": {
+    "whoosh": "aset/whoosh.mp3",
+    "pop": "aset/pop.mp3"
+  }
+}
