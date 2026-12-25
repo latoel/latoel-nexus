@@ -2669,6 +2669,8 @@ class AboutOverlay(_HudOverlay):
     _VERSION = "1.0"
     _UPSTREAM = "https://github.com/FatihMakes/Mark-LVIII"
     _LICENSE_URL = "https://creativecommons.org/licenses/by-nc/4.0/"
+    _GITHUB = "https://github.com/latoel"
+    _TIKTOK = "https://www.tiktok.com/@latoeldiningrat"
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -2728,7 +2730,11 @@ class AboutOverlay(_HudOverlay):
         link_css = f"color:{C.PRI}; text-decoration:none;"
         links = QLabel(
             f"<a href='{self._UPSTREAM}' style='{link_css}'>{self._UPSTREAM}</a><br>"
-            f"<a href='{self._LICENSE_URL}' style='{link_css}'>{self._LICENSE_URL}</a>"
+            f"<a href='{self._LICENSE_URL}' style='{link_css}'>{self._LICENSE_URL}</a><br>"
+            f"<span style='color:{C.TEXT_DIM};'>GitHub:</span> "
+            f"<a href='{self._GITHUB}' style='{link_css}'>{self._GITHUB}</a><br>"
+            f"<span style='color:{C.TEXT_DIM};'>TikTok:</span> "
+            f"<a href='{self._TIKTOK}' style='{link_css}'>{self._TIKTOK}</a>"
         )
         links.setTextFormat(Qt.TextFormat.RichText)
         links.setTextInteractionFlags(Qt.TextInteractionFlag.TextBrowserInteraction)

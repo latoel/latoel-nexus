@@ -105,6 +105,6 @@ Lisensi lengkap: lihat berkas LICENSE.
 
 ## Kontak & laporan
 
-- **Pengembang Latoel Nexus:** Latoel Diningrat (2027) — [github.com/latoel](https://github.com/latoel). Pertanyaan, laporan bug, atau permintaan izin dapat disampaikan melalui **menu Issues** di repositori ini.
+- **Pengembang Latoel Nexus:** Latoel Diningrat (2027) — GitHub: [github.com/latoel](https://github.com/latoel) · TikTok: [@latoeldiningrat](https://www.tiktok.com/@latoeldiningrat). Pertanyaan, laporan bug, atau permintaan izin dapat disampaikan melalui **menu Issues** di repositori ini.
 - **Penulis asli Mark-LVIII:** FatihMakes — <https://github.com/FatihMakes>
 - **Laporan keamanan:** lihat [`SECURITY.md`](SECURITY.md) — jangan buka celah keamanan sebagai issue publik.
