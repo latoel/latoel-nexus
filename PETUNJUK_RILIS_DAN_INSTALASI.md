@@ -286,53 +286,26 @@ Jalankan sebelum merilis:
    - catatan bahwa aplikasi hanya untuk **penggunaan non-komersial**,
    - checksum SHA-256 installer.
 
-## 9. Unggah ke GitHub Pertama Kali (Wajib Dibaca)
+## 9. Unggah ke GitHub Pertama Kali
 
-> **Peringatan keamanan:** commit baseline (`ec1830e Baseline Latoel Nexus v1.0`) masih menyimpan:
-> - **`VSCODEProyek.code-workspace` berisi API key `qwen-code.apiKey`** — kunci ini **wajib dianggap bocor**: cabut/rotasi di penyedianya sebelum repo dipublikasikan;
-> - `config/api_keys.json` (key Gemini terenkripsi DPAPI, tetap data pribadi),
-> - `memory/routines.json`, `cloud_state/weather_cache.json` (lokasi pribadi),
-> - `memory/ami_long_term.db-shm` / `-wal`, `Documents/LatoelNexus/*.docx`, dan laporan `AUDIT_*.md`.
->
-> File-file itu sudah dihapus di *working tree*, tetapi **masih ada di riwayat Git**. Karena repositori ini baru memiliki satu commit, cara paling bersih adalah memulai riwayat baru dari working tree yang sudah bersih.
+> **Status riwayat Git:** sudah dibersihkan — commit baseline lama telah diganti dengan riwayat orphan bersih (tidak ada `config/api_keys.json`, berkas workspace, dokumen pribadi, laporan audit, maupun `backup/actions/flight_finder.py` di `git log --all` maupun `git ls-files`).
 
-### Langkah aman (riwayat bersih)
+### Langkah push ke GitHub
 
-1. **Cadangkan** folder `.git` lama (opsional, di luar repo) dan pastikan semua berkas yang ingin dipertahankan ada di working tree.
-2. Hapus jejak berkas sensitif yang masih ter-track dari indeks:
+1. Pastikan `git status` bersih dan tidak ada berkas sensitif yang ter-track:
    ```bat
-   git rm --cached config/api_keys.json memory/routines.json cloud_state/weather_cache.json ^
-     memory/ami_long_term.db-shm memory/ami_long_term.db-wal ^
-     backup/actions/flight_finder.py
-   ```
-   (Berkas `Documents/`, `AUDIT_*.md`, dan `VSCODEProyek.code-workspace` sudah berstatus terhapus — pastikan ikut di-stage dengan `git add -A`.)
-3. Buat riwayat baru tanpa commit lama:
-   ```bat
-   git checkout --orphan rilis-bersih
-   git add -A
-   git status                          :: periksa daftar berkas sebelum commit
-   git commit -m "Latoel Nexus v1.0.0"
-   git branch -D master
-   git branch -m main
-   ```
-4. Buang objek lama agar tidak ikut terbawa:
-   ```bat
-   git reflog expire --expire=now --all
-   git gc --prune=now --aggressive
-   ```
-5. Periksa ulang tidak ada berkas sensitif:
-   ```bat
+   git status
    git ls-files | findstr /i "api_keys .env token secret .db .docx code-workspace AUDIT"
    ```
-   (Hasil yang wajar: `core/secretstore.py`, `models/*`, tidak ada `config/api_keys.json`.)
-6. Buat repositori baru di GitHub (kosong, tanpa README/LICENSE), lalu:
+   *(Hasil yang wajar: hanya `core/secretstore.py` dan berkas `models/*`; tidak boleh ada `config/api_keys.json`.)*
+2. Buat repositori baru di GitHub (kosong, tanpa README/LICENSE), lalu:
    ```bat
+   git branch -M main
    git remote add origin https://github.com/latoel/Latoel-Nexus.git
    git push -u origin main
    ```
    *(Sesuaikan nama repositori bila berbeda; profil GitHub: <https://github.com/latoel>.)*
-7. **Cabut/rotasi** API key `qwen-code` yang pernah tersimpan di `VSCODEProyek.code-workspace`, meskipun riwayat lama sudah dibuang.
-8. Buat **Release** `v1.0.0` dan unggah `LatoelNexusSetup.exe` + checksum (lihat [bagian 8](#8-checklist-rilis--publikasi)).
+3. Buat **Release** `v1.0.0` dan unggah `LatoelNexusSetup.exe` + checksum (lihat [bagian 8](#8-checklist-rilis--publikasi)).
 
 ### Pengaturan repositori yang disarankan
 
