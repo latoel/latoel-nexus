@@ -103,6 +103,14 @@ Hanya untuk penggunaan pribadi / non-komersial.
 Lisensi lengkap: lihat berkas LICENSE.
 ```
 
+## Dukung pengembangan (opsional)
+
+Latoel Nexus gratis (non-komersial) dan semua fiturnya terbuka. Suka proyek ini? Traktir kopi secara sukarela di :
+
+- **BRI** `0073 0101 8664 538` a.n. **Milatul Khoir**
+
+Terima kasih dukungannya!
+
 ## Kontak & laporan
 
 - **Pengembang Latoel Nexus:** Latoel Diningrat (2027) — GitHub: [github.com/latoel](https://github.com/latoel) · TikTok: [@latoeldiningrat](https://www.tiktok.com/@latoeldiningrat). Pertanyaan, laporan bug, atau permintaan izin dapat disampaikan melalui **menu Issues** di repositori ini.

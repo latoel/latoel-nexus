@@ -2671,6 +2671,10 @@ class AboutOverlay(_HudOverlay):
     _LICENSE_URL = "https://creativecommons.org/licenses/by-nc/4.0/"
     _GITHUB = "https://github.com/latoel"
     _TIKTOK = "https://www.tiktok.com/@latoeldiningrat"
+    _DONATE_BANK = "BRI"
+    _DONATE_ACC = "0073 0101 8664 538"
+    _DONATE_ACC_RAW = "007301018664538"
+    _DONATE_NAME = "Milatul Khoir"
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -2764,6 +2768,59 @@ class AboutOverlay(_HudOverlay):
         bl.addWidget(terms)
         lay.addWidget(box)
 
+        # Panel dukungan sukarela (tampil saat tombol SAWERAN diklik)
+        self._support_box = QFrame()
+        self._support_box.setStyleSheet(
+            f"QFrame {{ background: rgba(0, 26, 36, 200); border: 1px solid {C.BORDER_B}; "
+            f"border-radius: 6px; }}"
+        )
+        sl = QVBoxLayout(self._support_box)
+        sl.setContentsMargins(12, 10, 12, 10)
+        sl.setSpacing(6)
+
+        support_txt = QLabel(
+            "Latoel Nexus gratis (non-komersial) dan semua fiturnya terbuka. "
+            "Suka proyek ini? Traktir kopi secara sukarela di :<br>"
+            f"<b style='color:{C.PRI};'>{self._DONATE_BANK} {self._DONATE_ACC}</b><br>"
+            f"a.n. <b>{self._DONATE_NAME}</b>.<br>"
+            "Terima kasih dukungannya!"
+        )
+        support_txt.setWordWrap(True)
+        support_txt.setTextFormat(Qt.TextFormat.RichText)
+        support_txt.setFont(hud_font(8))
+        support_txt.setStyleSheet(f"color: {C.TEXT_MED}; background: transparent; border: none;")
+        sl.addWidget(support_txt)
+
+        self._copy_btn = QPushButton("SALIN NO. REK")
+        self._copy_btn.setFixedHeight(26)
+        self._copy_btn.setFont(hud_font(8, QFont.Weight.Bold))
+        self._copy_btn.setCursor(Qt.CursorShape.PointingHandCursor)
+        self._copy_btn.setStyleSheet(f"""
+            QPushButton {{ background: rgba(0, 40, 52, 180); color: {C.PRI};
+                border: 1px solid {C.BORDER_B}; border-radius: 5px; }}
+            QPushButton:hover {{ background: rgba(0, 62, 78, 220); color: {C.TEXT}; }}
+        """)
+        self._copy_btn.clicked.connect(self._copy_account)
+        sl.addWidget(self._copy_btn)
+
+        self._support_box.hide()
+        lay.addWidget(self._support_box)
+
+        btn_row = QHBoxLayout()
+        btn_row.setSpacing(8)
+
+        self._donate_btn = QPushButton("☕  SAWERAN")
+        self._donate_btn.setFixedHeight(30)
+        self._donate_btn.setFont(hud_font(9, QFont.Weight.Bold))
+        self._donate_btn.setCursor(Qt.CursorShape.PointingHandCursor)
+        self._donate_btn.setStyleSheet(f"""
+            QPushButton {{ background: rgba(0, 32, 42, 190); color: {C.PRI};
+                border: 1px solid {C.BORDER_B}; border-radius: 6px; }}
+            QPushButton:hover {{ background: rgba(0, 52, 68, 220); color: {C.TEXT}; }}
+        """)
+        self._donate_btn.clicked.connect(self._toggle_support)
+        btn_row.addWidget(self._donate_btn)
+
         close = QPushButton("TUTUP")
         close.setFixedHeight(30)
         close.setFont(hud_font(9))
@@ -2774,7 +2831,28 @@ class AboutOverlay(_HudOverlay):
             QPushButton:hover {{ color: {C.TEXT}; border-color: {C.BORDER_B}; }}
         """)
         close.clicked.connect(self.hide)
-        lay.addWidget(close)
+        btn_row.addWidget(close)
+        lay.addLayout(btn_row)
+
+    def _toggle_support(self):
+        show = not self._support_box.isVisible()
+        self._support_box.setVisible(show)
+        self._donate_btn.setText("☕  TUTUP SAWERAN" if show else "☕  SAWERAN")
+        self.adjustSize()
+        p = self.parentWidget()
+        if p is not None:
+            self.move(
+                max(0, (p.width() - self.width()) // 2),
+                max(0, (p.height() - self.height()) // 2),
+            )
+
+    def _copy_account(self):
+        cb = QApplication.clipboard()
+        if cb is not None:
+            cb.setText(self._DONATE_ACC_RAW)
+        self._copy_btn.setText("✓  TERSALIN")
+        QTimer.singleShot(1800, lambda: self._copy_btn.setText("SALIN NO. REK"))
+
 
 
 class HelpOverlay(_HudOverlay):
