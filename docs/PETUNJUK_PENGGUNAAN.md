@@ -59,7 +59,12 @@ Contoh perintah:
 Pilih tema warna, latar, gerak, efek cahaya, dan inti visual: **LATOEL**, **Logo**, **Giro**, **Kristal**, **Wajah**.
 
 ### KEAHLIAN
-Membuka **Peta Keahlian** — daftar plugin/keahlian mengelilingi avatar. Gunakan panah ‹ › untuk berpindah halaman atau menu **PLUGIN** untuk mengaktifkan/menonaktifkan plugin.
+Membuka **Peta Keahlian** — **24 keahlian** di sekitar avatar dalam **3 halaman utama** (+ **Kustom** opsional bila menambah pintasan lewat **+ TAMBAH**):
+- **Halaman 1 — PLUGIN (9):** Ringkas YouTube, Buat Laporan Word, Penelitian, Cek Dokumen, Google Drive, Buat Excel, Cari Isi File, Scan Dokumen, WhatsApp *(pengontrol suara `peta_keahlian` berjalan di balik layar)*.
+- **Halaman 2 — HARIAN (8):** Kamera & Layar, Putar YouTube, Putar Musik, Cari di Internet, Cek Cuaca, Pengingat, Kegiatan Otomatis, Atur Komputer.
+- **Halaman 3 — DEV & FILE (7):** Rapikan File, Baca Lampiran, Buka Situs Web, Atur Jendela, Bantu Buat Kode, Buat Aplikasi, Kondisi Komputer.
+
+Gunakan panah ‹ ›, tombol **+ TAMBAH**, atau suara (*"halaman 2"*, *"berikutnya"*, *"sebelumnya"*). Untuk menyalakan/mematikan plugin, buka menu **PLUGIN**.
 
 ### PLUGIN
 Aktifkan/nonaktifkan plugin lokal, kelola plugin pribadi, dan buka pengaturan plugin.

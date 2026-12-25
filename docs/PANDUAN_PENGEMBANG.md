@@ -37,11 +37,11 @@ actions/           Tool yang dimuat otomatis: satu berkas = satu TOOL dict
 plugins/           Plugin yang dimuat otomatis: satu berkas = PLUGIN dict + run()
 providers/         Pipeline "Rakit Sendiri": llm_openai, stt_whisper, tts_*, engine_pipeline
 memory/            long_term.json, SQLite FTS5, config_manager.py
-dashboard/         Server dasbor ponsel (HTTPS 8001) + static/
+dashboard/         Server dasbor ponsel (HTTP default 8000; HTTPS opsional 8001) + static/
 agents/            Definisi agen tugas latar (.md)
 locales/           Terjemahan UI (id.json, en.json)
 config/            Konfigurasi runtime (tidak di-commit: api_keys.json, certs, store)
-models/, assets/, references/, skills/, tools/
+models/, assets/, skills/, tools/
 tests/             Tes offline (test_audio_pipeline.py)
 ```
 

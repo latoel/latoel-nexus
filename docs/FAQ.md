@@ -93,7 +93,7 @@ Untuk otomasi browser pastikan Playwright sudah memasang browser:
 Pada versi installer, browser Playwright tersedia di dalam paket; bila tetap gagal, periksa koneksi internet dan log.
 
 **Apakah modul Dikdaya / Studio Motion Grafis ada di sini?**
-Tidak. Modul pipeline konten instansi dipisahkan dari repositori ini (lihat [`../ABOUT.md`](../ABOUT.md) bagian "Pernyataan perubahan"). Yang tersisa hanya profil netral di `config/studio_motion_profiles/` dan bahan referensi di `references/studio-motion-grafis/`.
+Tidak. Modul pipeline konten instansi dan folder referensinya dipisahkan dari repositori ini (lihat [`../ABOUT.md`](../ABOUT.md) bagian "Pernyataan perubahan").
 
 ## Memori & data
 

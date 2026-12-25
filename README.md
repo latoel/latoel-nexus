@@ -243,7 +243,7 @@ Petunjuk penggunaan lengkap: **[docs/PETUNJUK_PENGGUNAAN.md](docs/PETUNJUK_PENGG
 Helper & template: `plugins/_template.py` (contoh pembuatan plugin baru). `plugins/xlsx.full.min.js` (SheetJS, Apache-2.0) dipakai untuk fitur ekspor Excel.
 `user_plugins/` disediakan untuk plugin pribadi Anda — isi folder ini tidak ikut ke repositori.
 
-> **Catatan:** modul pipeline konten Dikdaya/Studio Motion Grafis (`dikdaya_folder_konten`, `dikdaya_naskah_berita`, `naskah_srikandi`, `studio_motion_grafis`) **tidak disertakan** di repositori ini (ada di folder cadangan `_backup_modul_dinas` di luar repositori). Bahan referensinya tetap tersedia di `references/studio-motion-grafis/` dan `config/studio_motion_profiles/`.
+> **Catatan:** modul pipeline konten Dikdaya/Studio Motion Grafis (`dikdaya_folder_konten`, `dikdaya_naskah_berita`, `naskah_srikandi`, `studio_motion_grafis`) dan bahan referensi `references/studio-motion-grafis/` **tidak disertakan** di repositori ini.
 
 ---
 
@@ -270,7 +270,6 @@ Latoel Nexsus/
 ├── config/                  # Pengaturan runtime (api_keys.json tidak ikut repo)
 ├── memory/                  # Memori & pengaturan (runtime, tidak ikut repo)
 ├── locales/                 # Teks antarmuka (id/en)
-├── references/              # Bahan referensi opsional (studio-motion-grafis)
 ├── docs/                    # Dokumentasi & tangkapan layar
 ├── tests/                   # Tes offline pipeline audio
 ├── tools/                   # Skrip bantu pengembang

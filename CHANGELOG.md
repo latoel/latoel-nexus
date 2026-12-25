@@ -3,7 +3,7 @@
 Semua perubahan penting pada Latoel Nexus dicatat di berkas ini.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/); versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
-## [1.0.0] — 2026-12-24
+## [1.0.0] — 2027-01
 
 Rilis awal Latoel Nexus sebagai karya turunan **Mark-LVIII (MARK 58)** karya FatihMakes (CC BY-NC 4.0).
 
@@ -16,7 +16,7 @@ Rilis awal Latoel Nexus sebagai karya turunan **Mark-LVIII (MARK 58)** karya Fat
   - panel samping **TUGAS** dan **PERCAKAPAN**;
   - kartu status **SISTEM** dan grafik **CPU / MEMORI**;
   - dock bawah: **ATUR**, **TAMPILAN**, **KEAHLIAN**, **PLUGIN**, **MEMORI**, **LAYAR**, **TENTANG**, **PETUNJUK**.
-- **Overlay Tentang & Petunjuk Penggunaan** (`gui/overlays.py`) — lima tab panduan (Mulai, Suara, WhatsApp, Riset & File, Keamanan) yang dapat dibacakan; kredit pengembang dan atribusi CC BY-NC 4.0.
+- **Overlay Tentang & Petunjuk Penggunaan** (`gui/overlays.py`) — enam tab panduan (**Mulai, Suara, Keahlian, WhatsApp, Riset & File, Keamanan**) yang dapat dibacakan; pembukaan & pengenalan otomatis sekali setelah setup API key pertama; kredit pengembang (GitHub & TikTok), atribusi CC BY-NC 4.0, dan catatan privasi lokal DPAPI.
 - **Plugin lokal** (`plugins/`): `baca_youtube`, `buat_laporan_word`, `deep_research`, `document_review`, `drive_link_manager`, `excel_writer`, `pencari_isi_dokumen`, `peta_keahlian`, `pindai_dokumen`, `whatsapp`, serta `_template.py`.
 - **Aksi/tool** (`actions/`) yang dimuat otomatis lewat `core/action_loader.py` (`TOOL` dict, `BLOCKING`/`NON_BLOCKING`, `WHEN_IDLE`/`SILENT`/`INTERRUPT`), termasuk `nexus_ui`, `system_monitor`, `proactive`, dan `background_monitor`.
 - **Pipeline suara "Rakit Sendiri"** (`providers/`): LLM kompatibel-OpenAI (`llm_openai`), STT Whisper (`stt_whisper`), TTS `edge`, `piper`, `elevenlabs`, `system`, serta `engine_pipeline`.
@@ -24,7 +24,7 @@ Rilis awal Latoel Nexus sebagai karya turunan **Mark-LVIII (MARK 58)** karya Fat
 - **Logging & crash hook** (`core/logging_setup.py`) ke `%LOCALAPPDATA%\LatoelNexus\logs\latoel_nexus.log` — penting untuk build `console=False`.
 - **Paket rilis Windows**: `latoel_nexus.spec` (PyInstaller onedir), `installer.iss` (Inno Setup 6, per-user, tanpa admin), `build_installer.bat`, `Jalankan_Latoel_Nexus.vbs`.
 - **Dokumentasi**: `README.md`, `ABOUT.md`, `PETUNJUK_RILIS_DAN_INSTALASI.md`, `docs/PETUNJUK_PENGGUNAAN.md`, `docs/FAQ.md`, `docs/PANDUAN_PENGEMBANG.md`, `docs/images/` (tangkapan layar), `CHANGELOG.md`, `SECURITY.md`, `CONTRIBUTING.md`.
-- **Contoh profil konten netral** di `config/studio_motion_profiles/` dan bahan referensi di `references/studio-motion-grafis/`.
+- **Sinkronisasi Peta Keahlian per halaman** (`gui/skill_map.py`, `gui/window.py`, `ui.py`, `plugins/peta_keahlian.py`) — penjelasan suara AI selalu mengikuti daftar aktual di layar (**Plugin 9**, **Harian 8**, **Dev & File 7**, serta **Kustom** opsional).
 - **Tes offline pipeline audio** (`tests/test_audio_pipeline.py`) — tanpa mikrofon, speaker, atau jaringan.
 
 ### Diubah
@@ -37,9 +37,9 @@ Rilis awal Latoel Nexus sebagai karya turunan **Mark-LVIII (MARK 58)** karya Fat
 
 ### Dipisahkan / dihapus dari repositori
 
-- `actions/flight_finder.py` → dipindahkan ke `backup/actions/flight_finder.py` (tidak dimuat sebagai tool).
-- `config/jarvis.ico` → diganti ikon Latoel Nexus.
-- Modul pipeline konten Dikdaya/Studio Motion Grafis (`dikdaya_folder_konten`, `dikdaya_naskah_berita`, `naskah_srikandi`, `studio_motion_grafis`) dipisahkan ke `_backup_modul_dinas/` di luar repositori.
+- `actions/flight_finder.py` dihapus dari repositori dan tidak lagi dimuat sebagai tool.
+- `config/jarvis.ico` diganti ikon Latoel Nexus.
+- Modul pipeline konten Dikdaya/Studio Motion Grafis (`dikdaya_folder_konten`, `dikdaya_naskah_berita`, `naskah_srikandi`, `studio_motion_grafis`) serta folder `references/studio-motion-grafis/` dipisahkan dari repositori.
 - Berkas pribadi dan laporan audit internal dikeluarkan dari repositori.
 
 ### Catatan
