@@ -4652,47 +4652,49 @@ class MainWindow(QMainWindow):
         else:
             self._open_skill_map(reveal=True)
 
-    def _update_skill_map_snapshot(self) -> dict:
+    def _update_skill_map_snapshot(self, notify: bool = False) -> dict:
         ov = getattr(self, "_skill_map_overlay", None)
         snap = ov.get_state_snapshot() if (ov is not None and hasattr(ov, "get_state_snapshot")) else {}
         self._skill_map_snapshot = snap
-        ev = getattr(self, "_skill_map_done_event", None)
-        if ev is not None:
-            ev.set()
+        if notify:
+            ev = getattr(self, "_skill_map_done_event", None)
+            if ev is not None:
+                ev.set()
         return snap
 
     def _handle_skill_map_mode(self, mode: str) -> None:
         m = str(mode or "open").strip().lower()
         ov = getattr(self, "_skill_map_overlay", None)
-        if m == "close":
-            if ov is not None and ov.isVisible():
-                ov.hide_nodes()
-        elif m == "toggle":
-            self._on_skill_dock_clicked()
-        elif m in ("next", "prev", "plugin", "harian", "dev", "kustom") or m.startswith("page_"):
-            self._open_skill_map(reveal=True)
-            ov = getattr(self, "_skill_map_overlay", None)
-            if ov is None:
-                self._update_skill_map_snapshot()
-                return
-            if m == "next":
-                ov._change_page(1)
-            elif m == "prev":
-                ov._change_page(-1)
-            elif m.startswith("page_"):
-                try:
-                    idx = max(0, int(m.split("_", 1)[1]) - 1)
-                    ov.go_to_page(idx)
-                except ValueError:
-                    pass
-            elif hasattr(ov, "go_to_category"):
-                ov.go_to_category(m)
+        try:
+            if m == "close":
+                if ov is not None and ov.isVisible():
+                    ov.hide_nodes()
+            elif m == "toggle":
+                self._on_skill_dock_clicked()
+            elif m in ("next", "prev", "plugin", "harian", "dev", "kustom") or m.startswith("page_"):
+                self._open_skill_map(reveal=True)
+                ov = getattr(self, "_skill_map_overlay", None)
+                if ov is None:
+                    return
+                if m == "next":
+                    ov._change_page(1)
+                elif m == "prev":
+                    ov._change_page(-1)
+                elif m.startswith("page_"):
+                    try:
+                        idx = max(0, int(m.split("_", 1)[1]) - 1)
+                        ov.go_to_page(idx)
+                    except ValueError:
+                        pass
+                elif hasattr(ov, "go_to_category"):
+                    ov.go_to_category(m)
+                else:
+                    cat_map = {"plugin": 0, "harian": 1, "dev": 2, "kustom": 3}
+                    ov.go_to_page(cat_map.get(m, 0))
             else:
-                cat_map = {"plugin": 0, "harian": 1, "dev": 2, "kustom": 3}
-                ov.go_to_page(cat_map.get(m, 0))
-        else:
-            self._open_skill_map(reveal=True)
-        self._update_skill_map_snapshot()
+                self._open_skill_map(reveal=True)
+        finally:
+            self._update_skill_map_snapshot(notify=True)
 
     def _open_skill_map(self, reveal: bool = True):
         from gui.skill_map import SkillMapOverlay
@@ -4727,7 +4729,7 @@ class MainWindow(QMainWindow):
                 reload_cb=lambda: (self.reload_plugins() if callable(getattr(self, "reload_plugins", None)) else []),
                 parent=self._centre_stage,
             )
-            ov.state_changed.connect(self._update_skill_map_snapshot)
+            ov.state_changed.connect(lambda: self._update_skill_map_snapshot(notify=False))
             ov.plugin_manager_requested.connect(self._open_plugin_manager)
             ov.wa_qr_requested.connect(self._open_bridge_panel)
             ov.wa_panel_requested.connect(self._open_bridge_panel)
