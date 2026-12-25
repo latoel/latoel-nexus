@@ -2769,12 +2769,14 @@ class HelpOverlay(_HudOverlay):
     _OW = 620
 
     INTRO_SCRIPT = (
-        "Halo, saya Latoel, asisten AI pribadi Anda di komputer ini. "
+        "Halo, selamat datang! Saya Latoel, asisten AI pribadi Anda di komputer ini. "
+        "Kunci API sudah tersimpan dan saya siap membantu. "
         "Cukup bicara langsung saat status bertuliskan Mendengarkan, "
-        "atau ketik lewat kolom input bawah. Tekan F4 untuk bisu, "
-        "F11 untuk layar penuh, dan ESC untuk menghentikan suara saya. "
-        "Pilih tab di jendela Petunjuk ini kalau ingin penjelasan tentang "
-        "suara, WhatsApp, kelola file dan riset, atau keamanan."
+        "atau ketik lewat kolom input di bawah. "
+        "Tekan F4 untuk bisu mikrofon, F11 untuk layar penuh, "
+        "dan ESC untuk menghentikan suara saya atau menutup jendela. "
+        "Di halaman Petunjuk ini Anda bisa memilih tab untuk mengenal "
+        "perintah suara, daftar keahlian, WhatsApp, kelola file dan riset, serta keamanan."
     )
 
     TABS = [

@@ -4476,15 +4476,28 @@ class MainWindow(QMainWindow):
         self._providers_overlay = ov
 
     def _on_providers_applied(self):
+        first_run_pending = False
         try:
             from memory.config_manager import update_config
             d = _read_full_config()
             providers = d.get("providers") if isinstance(d.get("providers"), dict) else {}
             mode = str(providers.get("mode") or "gemini").lower()
+            updates = {}
             if mode == "gemini" and d.get("gemini_api_key") and d.get("local_only"):
-                update_config(local_only=False)
+                updates["local_only"] = False
+            has_key_or_local = bool(
+                (mode == "gemini" and d.get("gemini_api_key"))
+                or d.get("local_only")
+                or mode == "pipeline"
+            )
+            if has_key_or_local and (getattr(self, "_first_run_intro_pending", False) or not d.get("onboarding_done")):
+                first_run_pending = True
+                self._first_run_intro_pending = False
+                updates["onboarding_done"] = True
+            if updates:
+                update_config(**updates)
         except Exception as e:
-            self._log.append_log(f"ERR: Gagal menyelaraskan flag local_only — {e}")
+            self._log.append_log(f"ERR: Gagal menyelaraskan pengaturan awal — {e}")
         self._refresh_identity_rows()
         if not self._ready and self._check_config():
             self._ready = True
@@ -4495,6 +4508,8 @@ class MainWindow(QMainWindow):
             self._log.append_log("SYS: Pengaturan mesin disimpan — menyambungkan ulang.")
         if self.on_audio_device_change:
             self.on_audio_device_change()
+        if first_run_pending:
+            QTimer.singleShot(350, self._open_help_onboarding)
 
     # ── Memory panel ─────────────────────────────────────────────────────────
 
@@ -4511,12 +4526,33 @@ class MainWindow(QMainWindow):
         self._about_overlay = ov
 
     def _open_help(self):
+        self._show_help_overlay(speak_delay_ms=0)
+
+    def _open_help_onboarding(self):
+        prov = getattr(self, "_providers_overlay", None)
+        if prov is not None:
+            try:
+                prov.hide()
+                prov.deleteLater()
+            except Exception:
+                pass
+            self._providers_overlay = None
+        self._log.append_log("SYS: Selamat datang di Latoel Nexus — membuka panduan awal.")
+        self._show_help_overlay(speak_delay_ms=2500)
+
+    def _show_help_overlay(self, speak_delay_ms: int = 0):
         ov = HelpOverlay(parent=self.centralWidget())
         ov.speak_requested.connect(self._speak_help)
         ov.stop_requested.connect(self._do_interrupt)
         self._centre_overlay(ov)
         self._help_overlay = ov
-        self._speak_help(HelpOverlay.INTRO_SCRIPT)
+        if speak_delay_ms > 0:
+            def _speak_if_open():
+                if getattr(self, "_help_overlay", None) is ov and ov.isVisible():
+                    self._speak_help(HelpOverlay.INTRO_SCRIPT)
+            QTimer.singleShot(speak_delay_ms, _speak_if_open)
+        else:
+            self._speak_help(HelpOverlay.INTRO_SCRIPT)
 
     def _speak_help(self, script: str):
         if not script:
@@ -5159,6 +5195,7 @@ class MainWindow(QMainWindow):
                     or str(providers.get("mode") or "").lower() == "pipeline")
 
     def _open_first_run_providers(self):
+        self._first_run_intro_pending = True
         try:
             from memory.config_manager import update_config
             d = _read_full_config()
