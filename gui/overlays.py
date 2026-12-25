@@ -2718,8 +2718,8 @@ class AboutOverlay(_HudOverlay):
         bl.setSpacing(4)
 
         credit = QLabel(
-            "Berdasarkan <b>Mark-LVIII (MARK 58)</b> oleh <b>FatihMakes</b> — CC BY-NC 4.0.<br>"
-            "Dimodifikasi & dikembangkan oleh Latoel Diningrat (2027) — antarmuka Bahasa Indonesia, avatar hologram, suara Gemini Live, & plugin lokal."
+            "Dikembangkan & dimodifikasi oleh <b>Latoel Diningrat (2027)</b> — "
+            "antarmuka Bahasa Indonesia, avatar hologram, suara Gemini Live, & plugin lokal."
         )
         credit.setWordWrap(True)
         credit.setTextFormat(Qt.TextFormat.RichText)
@@ -2728,17 +2728,24 @@ class AboutOverlay(_HudOverlay):
         bl.addWidget(credit)
 
         link_css = f"color:{C.PRI}; text-decoration:none;"
+        dim_link_css = f"color:{C.TEXT_MED}; text-decoration:none;"
         links = QLabel(
-            f"<a href='{self._UPSTREAM}' style='{link_css}'>{self._UPSTREAM}</a><br>"
-            f"<a href='{self._LICENSE_URL}' style='{link_css}'>{self._LICENSE_URL}</a><br>"
+            f"<b style='color:{C.TEXT_MED};'>Pengembang</b><br>"
             f"<span style='color:{C.TEXT_DIM};'>GitHub:</span> "
             f"<a href='{self._GITHUB}' style='{link_css}'>{self._GITHUB}</a><br>"
             f"<span style='color:{C.TEXT_DIM};'>TikTok:</span> "
-            f"<a href='{self._TIKTOK}' style='{link_css}'>{self._TIKTOK}</a>"
+            f"<a href='{self._TIKTOK}' style='{link_css}'>{self._TIKTOK}</a><br><br>"
+            f"<b style='color:{C.TEXT_MED};'>Sumber asli &amp; lisensi</b><br>"
+            f"Berdasarkan <b>Mark-LVIII (MARK 58)</b> oleh <b>FatihMakes</b> — CC BY-NC 4.0<br>"
+            f"<span style='color:{C.TEXT_DIM};'>Sumber asli:</span> "
+            f"<a href='{self._UPSTREAM}' style='{dim_link_css}'>{self._UPSTREAM}</a><br>"
+            f"<span style='color:{C.TEXT_DIM};'>Lisensi:</span> "
+            f"<a href='{self._LICENSE_URL}' style='{dim_link_css}'>{self._LICENSE_URL}</a>"
         )
         links.setTextFormat(Qt.TextFormat.RichText)
         links.setTextInteractionFlags(Qt.TextInteractionFlag.TextBrowserInteraction)
         links.setOpenExternalLinks(True)
+        links.setWordWrap(True)
         links.setFont(hud_font(8))
         links.setStyleSheet(f"color: {C.TEXT_DIM}; background: transparent; border: none;")
         bl.addWidget(links)
@@ -2746,9 +2753,12 @@ class AboutOverlay(_HudOverlay):
         terms = QLabel(
             "Hanya untuk penggunaan pribadi / non-komersial. Penggunaan komersial "
             "membutuhkan izin tertulis dari pemilik hak cipta. Lisensi lengkap: "
-            "berkas LICENSE di folder aplikasi. API key & data tersimpan lokal di perangkat Anda."
+            "berkas LICENSE di folder aplikasi.<br>"
+            "<b>Privasi lokal:</b> API key terenkripsi (Windows DPAPI), tanpa server "
+            "pengembang, dan data tetap di perangkat Anda."
         )
         terms.setWordWrap(True)
+        terms.setTextFormat(Qt.TextFormat.RichText)
         terms.setFont(hud_font(8))
         terms.setStyleSheet(f"color: {C.TEXT_DIM}; background: transparent; border: none;")
         bl.addWidget(terms)
