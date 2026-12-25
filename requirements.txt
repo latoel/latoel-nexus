@@ -104,7 +104,7 @@ pynvml                       # system_monitor + the HUD's GPU meter (NVIDIA)
 #   pip install pandas       # file_processor: spreadsheet/CSV analysis
 #   pip install pydub        # file_processor: audio metadata and conversion
 #                            #   (also needs ffmpeg on PATH for most formats)
-#   pip install mediapipe    # pushup_counter: elbow-angle rep detection
+#   (optional heavy extras only — keep opencv-python aligned with mediapipe if used)
 
 # ── Optional: running the assistant on your own models ───────────────────────
 # ⚙ → ENGINE & PROVIDERS lets you replace Gemini Live with your own speech
@@ -133,7 +133,7 @@ pynvml                       # system_monitor + the HUD's GPU meter (NVIDIA)
 # only ever uses Gemini should not pay for them. Deleting providers/ removes
 # the whole feature and the app runs exactly as it did before it existed.
 
-# ── Optional: local wake word ("Hey Jarvis") ──────────────────────────────────
+# ── Optional: local wake word ─────────────────────────────────────────────────
 # Deliberately NOT installed by default — it's opt-in. Enable it (and download
 # the tiny model) with one click from ⚙ → WAKE WORD in the app, or install it
 # yourself with:  pip install openwakeword
@@ -149,6 +149,4 @@ pynvml                       # system_monitor + the HUD's GPU meter (NVIDIA)
 sgp4              # Planet Watch: satellite and ISS positions
 babel>=2.14,<3    # Planet Watch: country and language names in the user's language (CLDR)
 av>=12            # Video summarizer: reads the sound of a video file
-#
-# Not installed by default (about 50 MB): the Push-up counter's body tracking.
-#   pip install mediapipe
+# Note: keep opencv-python / opencv-contrib-python consistent if installing mediapipe.

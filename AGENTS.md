@@ -1,4 +1,4 @@
-# Rules for coding agents working on JARVIS
+# Rules for coding agents working on Latoel Nexus
 
 The built-in coding agent (`actions/dev_agent.py`) reads this file before every
 change it makes to this project, and so should any other agent or contributor.
@@ -70,68 +70,7 @@ A new plugin is **enabled automatically** the moment its file exists — nothing
 needs to be registered or switched on. Never edit `config/api_keys.json` to
 "enable" one; that file holds the user's API keys and settings.
 
-Routing note: `studio_motion_grafis` (plugin `plugins/studio_motion_grafis.py`,
-dahulu `render_video_liputan` / `buat_video_remotion.py`) menguasai pekerjaan
-video motion grafis — kirim folder tugas/liputan yang berisi
-`remotion_manifest.json` + foto, jangan menyusun ulang naskahnya di sini (untuk
-naskah dinas pakai `naskah_srikandi`). Plugin ini umum/netral (instansi, UMKM,
-kreator umum): identitas visual datang dari profil/preset opsional. Lokasi
-proyek Remotion TIDAK di-hardcode: dibaca dari parameter `remotion_dir`,
-manifest (`remotion_project_path`), profil, env `STUDIO_MOTION_REMOTION_DIR`,
-atau konfigurasi AMI (`remotion_project_path` /
-`plugin_config.studio_motion_grafis.remotion_project_path`). Aturan gerak &
-tata letak mengacu pada `references/studio-motion-grafis/` (spring + stagger,
-Ken Burns, kamera kontinu, transisi halus, zona aman 4:5 di 9:16, contain,
-tanpa teks kanal/tanggal/penanda step di layar). Plugin memakai `Gemini TTS`
-per babak (fallback otomatis `edge-tts` id-ID saat 429/mode draf) lalu merender
-via Remotion; hanya boleh satu job sekaligus karena `berita.json` bersifat
-global per proyek.
-
-Naskah Dikdaya (plugin `plugins/dikdaya_naskah_berita.py`) mengikuti template
-`references/studio-motion-grafis/templates/prompt_berita_outcome_dikdaya.md`:
-babak disusun **5 berurutan berorientasi outcome** (pembuka ber-hook → 3 konten
-→ penutup), `judul_layar` 3–6 kata, `teks_layar` 2 baris, dan 3 `poin_kunci`
-per babak. `remotion_manifest.json`, `vo-tts-dot.txt`, `subtitle-eyd.txt`, dan
-`timestamps.json` ditulis sinkron dari array `babak` yang sama
-(`vo-eksternal.txt/json` lewat `plugins/_vo_eksternal.py`). Audit
-`studio_motion_grafis` melaporkan struktur yang belum sesuai sebagai PERINGATAN
-— tidak mengubah gerbang konfirmasi render.
-
-Satu tool, empat `aksi`: `render` (default), `audit`, `hentikan`, `status`. Pembatalan
-diantar ke thread pipeline, loop TTS (tidurnya memakai `Event.wait`), dan pohon
-subproses Remotion (`taskkill /F /T`), lalu MP4 parsial dibuang dan kunci job
-dilepas — jadi alur "hentikan → tambah file → render ulang" tidak menggantung.
-Jawaban `hentikan` hanyalah `done` bila thread sudah benar-benar melepas
-segalanya; selain itu `unverified`. Job-nya didaftarkan ke manajer tugas latar
-(`TaskEngine.register_job`) sehingga muncul di panel TUGAS & RUTINITAS dan bisa
-dihentikan dari sana lewat ×; baris yang dibatalkan dibaca lewat `status_label`
-("DIBATALKAN"), bukan `BERHENTI` biasa.
-
-Audit pra-render (wajib): sebelum TTS/render dimulai, pipeline mengaudit
-kesesuaian file folder bahan — manifest & babak, `remotion_project_path`
-bukan placeholder, narasi terisi, foto/media yang dirujuk benar-benar ada
-(termasuk deteksi "foto" yang sebenarnya file logo), dan logo profil bila
-dipakai. Temuan KURANG memblokir render penuh sampai pengguna melengkapi
-file atau mengonfirmasi lewat parameter `paksa="ya"`; aksi `audit`
-menjalankan pemeriksaan yang sama tanpa merender. Panduan:
-`references/studio-motion-grafis/audit-folder-bahan.md`.
-
-Berkas VO eksternal: `02_Naskah_dan_Manifest` selalu memuat `vo-eksternal.txt`
-(narasi bersih siap dibacakan ElevenLabs / Google AI Studio, tanpa label babak,
-nomor detik, atau catatan gaya) + `vo-eksternal.json` (metadata tiap babak: id,
-tipe, teks_vo, estimasi_durasi_detik, catatan_gaya_suara, saran nama file
-audio). Keduanya ditulis otomatis oleh helper bersama
-`plugins/_vo_eksternal.py` dari tahap naskah (`dikdaya_naskah_berita`) dan
-ditulis ulang di tahap render (`studio_motion_grafis`, sesudah gerbang
-konfirmasi). Panduan: `references/studio-motion-grafis/vo-eksternal.md`.
-
-Pemisahan lapisan: paket umum plugin selalu netral (tanpa logo/kop/aturan
-instansi; arahan narasi TTS netral kecuali profil memberi `gaya_narasi`).
-Preset khusus tinggal di `config/studio_motion_profiles/` dan hanya aktif saat
-dipilih — nama polos (`profil="dikdaya_probolinggo"`), path JSON, atau inline di
-manifest; aset logo/SFX yang belum ada dilewati tanpa error. Bootstrap fresh
-install: `setup_studio_motion.py` (idempotent; panduannya di
-`references/studio-motion-grafis/setup-fresh-install.md`).
+Note: domain-specific Dikdaya/Remotion plugins (`studio_motion_grafis`, `dikdaya_naskah_berita`, `dikdaya_folder_konten`, `naskah_srikandi`) have been separated out of this repository. Do not reference or recreate them here.
 
 ## Asking a model for something
 
@@ -170,7 +109,7 @@ a small built-in fallback — instead of crashing.
   `memory/config_manager.py`; never write that file directly.
 - Keep to the libraries already in `requirements.txt`.
 
-## Capability summary (what AMI can actually do)
+## Capability summary (what Latoel Nexus can actually do)
 
 Facts below come from the files in the repo; when the assistant is asked
 "apa yang kamu bisa kerjakan?", `core/prompt.txt` section
@@ -188,7 +127,7 @@ agents `researcher` / `general`; `agents/*.md`), `browser_control`,
 `code_helper`, `computer_control`, `computer_settings`, `desktop_control`,
 `dev_agent` (coding agent that reads this file; `mode=improve|build|status`),
 `file_controller`, `file_processor` (uploaded PDF/Word/Excel/image/audio/video),
-`flight_finder`, `game_updater` (Steam/Epic), `open_app`, `reminder` (Windows
+`game_updater` (Steam/Epic), `open_app`, `reminder` (Windows
 Task Scheduler), `routines` (builtin briefing/checkin/news_watch + user
 routines), `send_message` (WhatsApp via bridge with desktop fallback),
 `video_player`, `weather_report`, `web_search`, `window_control`,
@@ -197,38 +136,21 @@ routines), `send_message` (WhatsApp via bridge with desktop fallback),
 **Plugins in `plugins/` (auto-discovered, enabled by default — opt-out model
 in `memory/config_manager.py:get_plugin_enabled`; state in
 `config/api_keys.json` → `plugins_enabled`)** — `baca_youtube`,
-`buat_laporan_word`, `deep_research`, `dikdaya_folder_konten`,
-`dikdaya_naskah_berita`, `document_review`, `drive_link_manager`,
-`excel_writer`, `naskah_srikandi`, `pencari_isi_dokumen`, `pindai_dokumen`,
-`studio_motion_grafis`, `whatsapp`. Helpers: `_template.py`,
-`_vo_eksternal.py`, `_smoke_remotion.py` (leading underscore = skipped by loader).
+`buat_laporan_word`, `deep_research`, `document_review`,
+`drive_link_manager`, `excel_writer`, `pencari_isi_dokumen`, `peta_keahlian`,
+`pindai_dokumen`, `whatsapp`. Helper template: `_template.py` (leading
+underscore = skipped by loader).
 
 **Other real capabilities in `core/`** — wake word (`core/wake_word.py`),
 push-to-talk hotkey (`core/hotkey.py`), proactive engine
 (`actions/proactive.py`), SQLite FTS5 cross-session memory
 (`core/session_memory.py`), `long_term.json` memory (`memory/memory_manager.py`),
-HTTPS phone dashboard with AES-256-GCM (`dashboard/server.py`), provider
-pipeline STT/LLM/TTS (`providers/`), undo stack (`core/undo.py`), weather via
-MET Norway (`core/weather_met.py`), input lock / PIN (`core/inputlock.py`),
-`core/cloud.py` (Telegram/server body — only active if paired).
-
-**Key workflows** —
-
-- `studio_motion_grafis`: one tool, four `aksi` (`render`, `audit`,
-  `hentikan`, `status`); first call audits the task folder and shows theme
-  choices; render starts only after `konfirmasi="ya"`; TTS Gemini per babak
-  with automatic `edge-tts` id-ID fallback; Remotion render via
-  `remotion_project_path` (not hardcoded); job registered in the task engine.
-- Dikdaya content pipeline: `dikdaya_folder_konten` (make `YYYYMMDD Judul`
-  folders) → `dikdaya_naskah_berita` (5 outcome babak, writes
-  `remotion_manifest.json`, `vo-tts-dot.txt`, `subtitle-eyd.txt`,
-  `timestamps.json`, `vo-eksternal.txt/json`; `konfirmasi_bahan="ya"` only
-  after the user confirms) → `studio_motion_grafis` (audit → confirmation →
-  render to `05_Video_Hasil`).
-- `naskah_srikandi`: 6 jenis naskah dinas (`memo`, `nota_dinas`,
-  `surat_dinas`, `undangan`, `surat_tugas`, `sk`) with official kop +
-  `${...}` SRIKANDI placeholders; `buat_laporan_word` / `excel_writer` for
-  simple Word/Excel files.
+phone dashboard (`dashboard/server.py`, HTTP default port 8000; optional HTTPS
+port 8001 when `dashboard_https: true` and certs exist in `config/certs/`),
+provider pipeline STT/LLM/TTS (`providers/`), undo stack (`core/undo.py`),
+weather via MET Norway (`core/weather_met.py`), input lock / PIN
+(`core/inputlock.py`), `core/cloud.py` (Telegram/server body — only active if
+paired).
 
 **Honest limits** — everything runs locally on this Windows machine; tools with
 `NON_BLOCKING`/`WHEN_IDLE` run in the background (results come later via the

@@ -1,4 +1,4 @@
-"""
+r"""
 tests/test_audio_pipeline.py — Tes simulasi offline untuk upgrade Tahap 1
 (Pipeline Suara Real-Time bergaya Pipecat).
 
