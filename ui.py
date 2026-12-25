@@ -313,9 +313,22 @@ class JarvisUI:
         background."""
         self._win._bridge_qr_hide_sig.emit()
 
-    def skill_map(self, mode: str = "open") -> None:
-        """Thread-safe: open, close, or toggle the unified HOLO Skill Map."""
+    def skill_map(self, mode: str = "open") -> dict:
+        """Thread-safe: open, close, or switch pages on the unified Skill Map and return its live snapshot."""
+        ev = getattr(self._win, "_skill_map_done_event", None)
+        if ev is None:
+            ev = threading.Event()
+            self._win._skill_map_done_event = ev
+        ev.clear()
         self._win._skill_map_sig.emit(str(mode or "open").strip().lower())
+        ev.wait(timeout=0.35)
+        snap = getattr(self._win, "_skill_map_snapshot", None)
+        return dict(snap) if isinstance(snap, dict) else {}
+
+    def skill_map_state(self) -> dict:
+        """Return the latest cached Peta Keahlian snapshot."""
+        snap = getattr(self._win, "_skill_map_snapshot", None)
+        return dict(snap) if isinstance(snap, dict) else {}
 
     def open_ui_menu(self, menu: str = "atur") -> None:
         """Thread-safe: open or toggle bottom dock / internal Latoel Nexus menus."""

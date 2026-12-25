@@ -589,6 +589,7 @@ class SkillMapOverlay(QWidget):
     mic_requested = pyqtSignal()
     stop_requested = pyqtSignal()
     chat_submitted = pyqtSignal(str)
+    state_changed = pyqtSignal()
 
     def __init__(
         self,
@@ -1053,6 +1054,52 @@ class SkillMapOverlay(QWidget):
         idx = max(0, min(self._page, len(slides) - 1))
         return slides[idx]
 
+    def get_slide_summary(self) -> list[dict]:
+        out: list[dict] = []
+        for idx, (lbl, nodes) in enumerate(self._build_slide_entries(), 1):
+            items = []
+            for n in nodes:
+                _short, full, benefit = _node_labels(n)
+                items.append({
+                    "name": str(n.get("name") or "").strip().lower(),
+                    "title": full,
+                    "benefit": benefit,
+                    "enabled": bool(n.get("enabled", True)),
+                })
+            out.append({"index": idx, "label": lbl, "items": items})
+        return out
+
+    def get_state_snapshot(self) -> dict:
+        slides = self.get_slide_summary()
+        total = max(1, len(slides))
+        cur_idx = max(0, min(self._page, total - 1))
+        cur_slide = slides[cur_idx] if slides else {"index": 1, "label": "PLUGIN", "items": []}
+        return {
+            "visible": bool(self.isVisible() and self._revealed),
+            "page_index": cur_idx + 1,
+            "total_pages": total,
+            "current_label": cur_slide["label"],
+            "current_items": cur_slide["items"],
+            "slides": slides,
+        }
+
+    def go_to_category(self, category: str) -> None:
+        cat = str(category or "").strip().lower()
+        entries = self._build_slide_entries()
+        target_map = {
+            "plugin": ("PLUGIN",),
+            "harian": ("HARIAN",),
+            "dev": ("DEV & FILE", "DEV"),
+            "kustom": ("KUSTOM",),
+        }
+        prefixes = target_map.get(cat, ())
+        for i, (lbl, _nodes) in enumerate(entries):
+            up = str(lbl or "").upper()
+            if any(up == p or up.startswith(p + " ") for p in prefixes):
+                self.go_to_page(i)
+                return
+        self.go_to_page(0)
+
     def _change_page(self, delta: int) -> None:
         total_pages = max(1, len(self._build_slides()))
         nxt = max(0, min(self._page + delta, total_pages - 1))
@@ -1063,6 +1110,7 @@ class SkillMapOverlay(QWidget):
         self._detail_card.hide()
         self.start_reveal(instant=False)
         self._layout_controls()
+        self.state_changed.emit()
 
     def go_to_page(self, index: int) -> None:
         total_pages = max(1, len(self._build_slides()))
@@ -1072,6 +1120,7 @@ class SkillMapOverlay(QWidget):
         self._detail_card.hide()
         self.start_reveal(instant=False)
         self._layout_controls()
+        self.state_changed.emit()
 
     def start_reveal(self, instant: bool = False) -> None:
         self._revealed = True
@@ -1079,6 +1128,7 @@ class SkillMapOverlay(QWidget):
         self._reveal_t = 999.0 if instant else 0.0
         self._layout_controls()
         self.update()
+        self.state_changed.emit()
 
     def hide_nodes(self) -> None:
         self._revealed = False

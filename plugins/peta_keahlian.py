@@ -99,23 +99,51 @@ def run(parameters: dict, player=None, session_memory=None) -> str:
         return "Tampilan Peta Keahlian belum terhubung dengan jendela utama."
 
     try:
-        player.skill_map(mode)
+        snap = player.skill_map(mode)
     except Exception as e:
         return f"Maaf, gagal mengatur Peta Keahlian: {e}"
 
     if mode == "close":
         return "Siap, Peta Keahlian ditutup dan tampilan kembali ke dashboard utama."
-    if mode == "toggle":
-        return "Siap, tampilan Peta Keahlian telah diperbarui."
-    if mode == "next":
-        return "Siap, Peta Keahlian sudah digeser ke halaman berikutnya."
-    if mode == "prev":
-        return "Siap, Peta Keahlian sudah digeser ke halaman sebelumnya."
-    if mode.startswith("page_"):
-        return f"Siap, Peta Keahlian sekarang menampilkan halaman {mode.split('_', 1)[1]}."
-    if mode in ("plugin", "harian", "dev", "kustom"):
-        return f"Siap, Peta Keahlian sekarang menampilkan kategori {mode.upper()}."
+
+    if not isinstance(snap, dict) or not snap.get("slides"):
+        if mode == "toggle":
+            return "Siap, tampilan Peta Keahlian telah diperbarui."
+        if mode == "next":
+            return "Siap, Peta Keahlian sudah digeser ke halaman berikutnya."
+        if mode == "prev":
+            return "Siap, Peta Keahlian sudah digeser ke halaman sebelumnya."
+        if mode.startswith("page_"):
+            return f"Siap, Peta Keahlian sekarang menampilkan halaman {mode.split('_', 1)[1]}."
+        if mode in ("plugin", "harian", "dev", "kustom"):
+            return f"Siap, Peta Keahlian sekarang menampilkan kategori {mode.upper()}."
+        return (
+            "Siap, Peta Keahlian sudah ditampilkan mengelilingi layar utama. "
+            "Anda bisa bilang 'halaman 2', 'berikutnya', 'sebelumnya', atau 'tutup peta keahlian'."
+        )
+
+    page_idx = int(snap.get("page_index") or 1)
+    total_pages = int(snap.get("total_pages") or 1)
+    cur_label = str(snap.get("current_label") or "PLUGIN")
+    cur_items = [str(it.get("title") or "") for it in (snap.get("current_items") or []) if it.get("title")]
+    cur_list = ", ".join(cur_items) if cur_items else "belum ada item"
+
+    if mode == "open" or mode == "toggle":
+        if not snap.get("visible", True):
+            return "Siap, Peta Keahlian ditutup dan tampilan kembali ke dashboard utama."
+        ringkasan = "; ".join(
+            f"Halaman {s.get('index')} ({s.get('label')}): {len(s.get('items') or [])} keahlian"
+            for s in snap.get("slides") or []
+        )
+        return (
+            f"Peta Keahlian sudah tampil ({total_pages} halaman: {ringkasan}). "
+            f"Saat ini di Halaman {page_idx}/{total_pages} — {cur_label}, berisi: {cur_list}. "
+            "Sebutkan hanya daftar persis di atas saat menjelaskan ke pengguna. "
+            "Pengguna bisa bilang 'halaman 2', 'berikutnya', 'sebelumnya', atau 'tutup peta keahlian'."
+        )
+
     return (
-        "Siap, Peta Keahlian sudah ditampilkan mengelilingi layar utama. "
-        "Anda bisa bilang 'halaman 2', 'berikutnya', 'sebelumnya', atau 'tutup peta keahlian'."
+        f"Peta Keahlian sekarang di Halaman {page_idx}/{total_pages} — {cur_label}, "
+        f"berisi {len(cur_items)} keahlian: {cur_list}. "
+        "Sebutkan hanya daftar persis di atas saat menjelaskan ke pengguna."
     )
