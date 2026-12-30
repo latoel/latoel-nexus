@@ -262,7 +262,7 @@ def _scrape_video_info(video_id: str) -> dict:
         return {}
 
 
-def _scrape_trending(region: str = "TR", max_results: int = 8) -> list[dict]:
+def _scrape_trending(region: str = "ID", max_results: int = 8) -> list[dict]:
     if not _REQUESTS_OK:
         return []
     url = f"https://www.youtube.com/feed/trending?gl={region.upper()}"
@@ -289,9 +289,24 @@ def _scrape_trending(region: str = "TR", max_results: int = 8) -> list[dict]:
         return []
 
 def _handle_play(parameters: dict, player) -> str:
-    query = parameters.get("query", "").strip()
+    query = str(parameters.get("query") or parameters.get("url") or parameters.get("source") or "").strip()
     if not query:
-        return "Please tell me what you'd like to watch, sir."
+        return "Sebutkan video atau lagu YouTube yang ingin diputar."
+
+    if player is not None:
+        try:
+            from actions.video_player import video_player
+            return video_player(
+                {
+                    "action": "play",
+                    "source": query,
+                    "source_type": "web",
+                    "where": "display",
+                },
+                player=player,
+            )
+        except Exception as e:
+            print(f"[YouTube] ⚠️ Delegasi ke video_player gagal: {e}")
 
     if player:
         player.write_log(f"[YouTube] Searching: {query}")
@@ -388,7 +403,7 @@ def _handle_get_info(parameters: dict, player, speak) -> str:
 
 
 def _handle_trending(parameters: dict, player, speak) -> str:
-    region = parameters.get("region", "TR").upper()
+    region = parameters.get("region", "ID").upper()
 
     if player:
         player.write_log(f"[YouTube] Trending: {region}")
@@ -451,7 +466,7 @@ def youtube_video(
 # ── Tool declaration (auto-discovered by core/action_loader.py) ──────────────
 TOOL = {
     "name": "youtube_video",
-    "description": "Controls YouTube. Use for: playing videos, summarizing a video's content, getting video info, or showing trending videos.",
+    "description": "Controls YouTube: plays videos directly on the assistant HUD display (via video_player), summarizes a video's content, gets video info, or shows trending videos.",
     "parameters": {
         "type": "OBJECT",
         "properties": {
@@ -469,7 +484,7 @@ TOOL = {
             },
             "region": {
                 "type": "STRING",
-                "description": "Country code for trending e.g. TR, US"
+                "description": "Country code for trending e.g. ID, US"
             },
             "url": {
                 "type": "STRING",

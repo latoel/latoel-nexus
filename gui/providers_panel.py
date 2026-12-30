@@ -224,9 +224,14 @@ class ProvidersOverlay(_HudOverlay):
         self._gemini_key_edit: Optional[QLineEdit] = None
         self._gemini_key_initial = ""
         self._gemini_key_status: Optional[QLabel] = None
+        self._show_api_guide = False
         try:
-            from memory.config_manager import get_gemini_key
+            from memory.config_manager import get_gemini_key, load_api_keys, update_config
             self._gemini_key_initial = str(get_gemini_key() or "").strip()
+            _cfg = load_api_keys() or {}
+            if not _cfg.get("api_key_guide_shown") and not self._gemini_key_initial:
+                self._show_api_guide = True
+                update_config(api_key_guide_shown=True)
         except Exception:
             self._gemini_key_initial = ""
 
@@ -901,6 +906,59 @@ class ProvidersOverlay(_HudOverlay):
             k_hint.setFont(hud_font(6))
             k_hint.setStyleSheet(f"color: {C.TEXT_DIM}; background: transparent; border: none;")
             kl.addWidget(k_hint)
+
+            if getattr(self, "_show_api_guide", False):
+                guide_card = QFrame()
+                guide_card.setStyleSheet(
+                    f"QFrame {{ background: {C.PANEL}; "
+                    f"border: 1px solid {C.BORDER_B}; border-radius: 8px; }}"
+                )
+                gl = QVBoxLayout(guide_card)
+                gl.setContentsMargins(12, 10, 12, 10)
+                gl.setSpacing(6)
+
+                ghdr = QHBoxLayout()
+                g_title = QLabel("◈  PETUNJUK SINGKAT API KEY GEMINI")
+                g_title.setFont(hud_font(7, QFont.Weight.Bold))
+                g_title.setStyleSheet(f"color: {C.PRI}; background: transparent; border: none;")
+                ghdr.addWidget(g_title)
+                ghdr.addStretch()
+
+                g_close = QPushButton("MENGERTI")
+                g_close.setFixedHeight(24)
+                g_close.setFont(hud_font(6, QFont.Weight.Bold))
+                g_close.setCursor(Qt.CursorShape.PointingHandCursor)
+                g_close.setStyleSheet(
+                    f"QPushButton {{ background: rgba(0, 229, 255, 22); color: {C.PRI}; "
+                    f"border: 1px solid {C.BORDER_B}; border-radius: 6px; padding: 0 10px; }}"
+                    f"QPushButton:hover {{ border-color: {C.PRI}; }}"
+                )
+
+                def _dismiss_guide(card=guide_card):
+                    self._show_api_guide = False
+                    card.hide()
+
+                g_close.clicked.connect(_dismiss_guide)
+                ghdr.addWidget(g_close)
+                gl.addLayout(ghdr)
+
+                g_steps = QLabel(
+                    "1. Buka Google AI Studio: "
+                    "<a href='https://aistudio.google.com/api-keys' "
+                    f"style='color:{C.PRI};'>https://aistudio.google.com/api-keys</a><br>"
+                    "2. Masuk dengan akun Google Anda, lalu klik <b>Create API key</b>.<br>"
+                    "3. Salin key (diawali <code>AIza…</code>), tempel di kolom di atas, "
+                    "lalu klik <b>SIMPAN &amp; TERAPKAN</b>.<br>"
+                    "<i>Panduan ini hanya tampil sekali saat pertama kali aplikasi dibuka.</i>"
+                )
+                g_steps.setWordWrap(True)
+                g_steps.setOpenExternalLinks(True)
+                g_steps.setTextFormat(Qt.TextFormat.RichText)
+                g_steps.setTextInteractionFlags(Qt.TextInteractionFlag.TextBrowserInteraction)
+                g_steps.setFont(hud_font(7))
+                g_steps.setStyleSheet(f"color: {C.TEXT}; background: transparent; border: none;")
+                gl.addWidget(g_steps)
+                kl.addWidget(guide_card)
 
             self._body_lay.addWidget(key_card)
 

@@ -604,7 +604,7 @@ class FileDropZone(QWidget):
             f"QMenu::item {{ padding: 6px 18px; }}"
             f"QMenu::item:selected {{ background: {C.PRI_GHO}; }}")
         pick_file = menu.addAction("📄  Pilih file…")
-        pick_dir = menu.addAction("📁  Pilih folder…  (koding / simpan hasil)")
+        pick_dir = menu.addAction("📁  Pilih folder…  (simpan hasil)")
         chosen = menu.exec(QCursor.pos())
         if chosen is pick_dir:
             path = QFileDialog.getExistingDirectory(

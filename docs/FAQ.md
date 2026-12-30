@@ -14,7 +14,7 @@ Aplikasi ini gratis, tetapi berlisensi **CC BY-NC 4.0** — **hanya untuk penggu
 Tidak ada server Latoel Nexus. Pengaturan, memori, dan sesi tersimpan lokal di folder aplikasi. Yang keluar dari komputer Anda hanya permintaan ke penyedia AI yang Anda pilih (mis. Google Gemini) dan layanan yang Anda minta (web, WhatsApp, Google Drive).
 
 **Apakah butuh API key?**
-Untuk mode default **GEMINI LIVE**, ya — API key Google Gemini (gratis di <https://aistudio.google.com/apikey>). Tanpa key, mode **RAKITAN SENDIRI** memungkinkan pipeline lokal (LLM kompatibel-OpenAI, STT Whisper, TTS Edge/Piper/System).
+Untuk mode default **GEMINI LIVE**, ya — API key Google Gemini (gratis di <https://aistudio.google.com/api-keys>). Tanpa key, mode **RAKITAN SENDIRI** memungkinkan pipeline lokal (LLM kompatibel-OpenAI, STT Whisper, TTS Edge/Piper/System).
 
 **Apa bedanya "Rakit Sendiri" dengan Gemini Live?**
 Gemini Live memakai satu koneksi real-time ke Google (paling sederhana, kualitas suara terbaik). Rakit Sendiri merangkai komponen terpisah (LLM + STT + TTS) untuk kebutuhan lokal/offline atau penyedia lain.
@@ -78,7 +78,7 @@ Itu fitur **proaktif** bawaan (pemeriksaan berkala saat sesi aktif, dengan jeda 
 Tidak. Mengirim pesan/berkas memunculkan banner **KONFIRMASI / BATAL** (fokus default pada **BATAL**).
 
 **Bot / dasbor ponsel tidak bisa dibuka.**
-Dasbor berjalan HTTPS di port **8001** (port **8000** hanya mengalihkan) dengan sertifikat self-signed di jaringan lokal. Pastikan ponsel di Wi-Fi yang sama, buka `https://<IP-komputer>:8001`, terima peringatan sertifikat, dan masukkan kode pairing. Jangan meneruskan port ini ke internet.
+Dasbor berjalan di jaringan lokal (default **HTTP** di port **8000**; **HTTPS** opsional di port **8001** bila `dashboard_https: true` dan sertifikat tersedia di `config/certs/`). Pastikan ponsel di Wi-Fi yang sama, buka alamat IP lokal yang tampil di panel pairing (port 8000/8001), dan masukkan kode pairing. Jangan meneruskan port ini ke internet.
 
 **Kuis / laporan / panel konten tidak muncul.**
 Panel konten tampil di tab kanan (**PERCAKAPAN**). Bila tetap kosong, cek log untuk traceback.

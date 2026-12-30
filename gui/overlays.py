@@ -2813,10 +2813,12 @@ class AboutOverlay(_HudOverlay):
         self._donate_btn.setFixedHeight(30)
         self._donate_btn.setFont(hud_font(9, QFont.Weight.Bold))
         self._donate_btn.setCursor(Qt.CursorShape.PointingHandCursor)
-        self._donate_btn.setStyleSheet(f"""
-            QPushButton {{ background: rgba(0, 32, 42, 190); color: {C.PRI};
-                border: 1px solid {C.BORDER_B}; border-radius: 6px; }}
-            QPushButton:hover {{ background: rgba(0, 52, 68, 220); color: {C.TEXT}; }}
+        self._donate_btn.setStyleSheet("""
+            QPushButton { background: #F59E0B; color: #091824;
+                border: 1px solid #FDE68A; border-radius: 6px; font-weight: bold; }
+            QPushButton:hover { background: #FBBF24; color: #050E15;
+                border-color: #FEF3C7; }
+            QPushButton:pressed { background: #D97706; color: #050E15; }
         """)
         self._donate_btn.clicked.connect(self._toggle_support)
         btn_row.addWidget(self._donate_btn)
@@ -3090,21 +3092,28 @@ class HelpOverlay(_HudOverlay):
         scroll = QScrollArea()
         scroll.setWidgetResizable(True)
         scroll.setFrameShape(QFrame.Shape.NoFrame)
-        scroll.setFixedHeight(290)
+        scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        scroll.setMinimumHeight(120)
+        scroll.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
         scroll.setStyleSheet(
             f"QScrollArea {{ background: rgba(0, 20, 30, 165); "
             f"border: 1px solid {C.BORDER}; border-radius: 6px; }}" + scroll_css()
         )
+        content_wrap = QWidget()
+        content_wrap.setStyleSheet("background: transparent;")
+        cw_lay = QVBoxLayout(content_wrap)
+        cw_lay.setContentsMargins(12, 10, 12, 10)
+        cw_lay.setSpacing(0)
         self._content = QLabel()
         self._content.setWordWrap(True)
         self._content.setTextFormat(Qt.TextFormat.RichText)
         self._content.setAlignment(Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignLeft)
         self._content.setFont(hud_font(9))
-        self._content.setStyleSheet(
-            f"color: {C.TEXT_MED}; background: transparent; padding: 12px;"
-        )
-        scroll.setWidget(self._content)
-        lay.addWidget(scroll)
+        self._content.setStyleSheet(f"color: {C.TEXT_MED}; background: transparent;")
+        cw_lay.addWidget(self._content)
+        cw_lay.addStretch(1)
+        scroll.setWidget(content_wrap)
+        lay.addWidget(scroll, 1)
 
         btn_row = QHBoxLayout()
         btn_row.setSpacing(8)

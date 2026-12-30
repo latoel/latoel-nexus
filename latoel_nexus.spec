@@ -41,6 +41,8 @@ hiddenimports = [
     "PyQt6.QtWidgets",
     "PyQt6.QtSvg",
     "PyQt6.QtNetwork",
+    "PyQt6.QtMultimedia",
+    "PyQt6.QtMultimediaWidgets",
     "psutil",
 ]
 
@@ -48,8 +50,14 @@ for pkg in ("actions", "agents", "core", "gui", "memory", "providers", "dashboar
     if (ROOT / pkg).exists():
         hiddenimports.extend(collect_submodules(pkg))
 
+# Include yt-dlp extractors so YouTube playback inside the HUD works in frozen builds
+try:
+    hiddenimports.extend(collect_submodules("yt_dlp"))
+except Exception:
+    pass
+
 # Collect package data for known data-heavy optional packages only if installed
-for optional_pkg in ("google.genai", "pyttsx3", "speech_recognition", "websockets"):
+for optional_pkg in ("google.genai", "pyttsx3", "speech_recognition", "websockets", "yt_dlp"):
     try:
         datas.extend(collect_data_files(optional_pkg))
     except Exception:

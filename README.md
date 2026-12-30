@@ -1,4 +1,4 @@
-# Latoel Nexus
+﻿# Latoel Nexus
 
 **Asisten AI pribadi untuk Windows** — mendengar, melihat layar, berbicara, dan bekerja lewat suara maupun teks dalam Bahasa Indonesia.
 
@@ -116,7 +116,7 @@ Langkah instalasi bergambar ada di [`docs/images/Instalasi/`](docs/images/Instal
 | **Ruang disk** | ±640 MB untuk instalasi terpasang; installer ±207 MB |
 | **Audio** | Mikrofon dan speaker/headset |
 | **Internet** | Dibutuhkan untuk mode **Gemini Live** dan fitur web |
-| **API key** | Google Gemini API key (gratis di [Google AI Studio](https://aistudio.google.com/apikey)); opsional mode **Rakit Sendiri** untuk pipeline lokal/offline |
+| **API key** | Google Gemini API key (gratis di [Google AI Studio](https://aistudio.google.com/api-keys)); opsional mode **Rakit Sendiri** untuk pipeline lokal/offline |
 | **Kamera** | Opsional — untuk `screen_process` (webcam) dan `vision_watch` |
 | **Menjalankan dari sumber** | Python 3.11–3.13 (64-bit) + `pip` |
 
@@ -126,7 +126,7 @@ Langkah instalasi bergambar ada di [`docs/images/Instalasi/`](docs/images/Instal
 
 ### A. Installer Windows (disarankan untuk pengguna)
 
-1. Unduh **`LatoelNexusSetup.exe`** dari halaman **[Releases](https://github.com/latoel/Latoel-Nexus/releases)** repositori ini.
+1. Unduh **`LatoelNexusSetup.exe`** dari halaman **[Releases](https://github.com/latoel/latoel-nexus/releases)** repositori ini.
 2. Jalankan installer, lalu ikuti langkahnya:
    - Pilih folder tujuan (default: `C:\Users\<Nama>\AppData\Local\Latoel Nexus`, tanpa hak admin).
    - Centang **Buat shortcut di Desktop** dan/atau **Jalankan otomatis saat Windows mulai** (opsional).
@@ -138,8 +138,8 @@ Panduan lengkap dengan tangkapan layar: **[PETUNJUK_RILIS_DAN_INSTALASI.md](PETU
 ### B. Dari kode sumber (pengembang)
 
 ```powershell
-git clone https://github.com/latoel/Latoel-Nexus.git "Latoel Nexsus"
-cd "Latoel Nexsus"
+git clone https://github.com/latoel/latoel-nexus.git
+cd
 
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe setup.py      # pasang dependensi + browser Playwright
@@ -154,7 +154,7 @@ Atau klik dua kali **`Jalankan_Latoel_Nexus.vbs`** untuk menjalankan tanpa jende
 
 ## Persiapan Pertama Kali
 
-1. **Dapatkan API key Gemini** di [Google AI Studio](https://aistudio.google.com/apikey).
+1. **Dapatkan API key Gemini** di [Google AI Studio](https://aistudio.google.com/api-keys).
 2. Buka aplikasi → jendela **MESIN & PENYEDIA AI** muncul otomatis bila key belum diisi:
    - Pilih **GEMINI LIVE**, tempel API key, klik **SIMPAN & TERAPKAN**.
    - Kunci disimpan terenkripsi (DPAPI di Windows) di `config/api_keys.json` — tidak pernah ditulis ke log atau paket rilis.

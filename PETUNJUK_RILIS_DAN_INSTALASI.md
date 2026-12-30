@@ -1,4 +1,4 @@
-# Petunjuk Rilis & Instalasi — Latoel Nexus
+﻿# Petunjuk Rilis & Instalasi — Latoel Nexus
 
 Dokumen ini memandu **pengguna akhir** memasang Latoel Nexus di Windows, dan **pengembang** membangun, memverifikasi, serta merilis installer ke GitHub.
 
@@ -9,7 +9,7 @@ Dokumen ini memandu **pengguna akhir** memasang Latoel Nexus di Windows, dan **p
 | Platform rilis | Windows 10/11 64-bit |
 | Paket rilis | `LatoelNexusSetup.exe` (Inno Setup 6, per-user, tanpa admin) |
 | Lisensi | CC BY-NC 4.0 — hanya non-komersial (lihat [`ABOUT.md`](ABOUT.md)) |
-| Repositori | <https://github.com/latoel/Latoel-Nexus> · Profil: <https://github.com/latoel> |
+| Repositori | <https://github.com/latoel/latoel-nexus> · Profil: <https://github.com/latoel> |
 
 ## Daftar Isi
 
@@ -59,7 +59,7 @@ Pengecualian ini dijaga di tiga lapis: `.gitignore` (repositori), `latoel_nexus.
 | Hak akses | Tidak perlu admin — terpasang per pengguna di `%LOCALAPPDATA%\Latoel Nexus` |
 | Audio | Mikrofon + speaker/headset |
 | Internet | Untuk mode Gemini Live, riset web, dan pembaruan online |
-| API key | Google Gemini API key (gratis di <https://aistudio.google.com/apikey>) — atau mode **Rakit Sendiri** untuk pipeline lokal/offline |
+| API key | Google Gemini API key (gratis di <https://aistudio.google.com/api-keys>) — atau mode **Rakit Sendiri** untuk pipeline lokal/offline |
 
 ### Pengembang (dari sumber / build)
 
@@ -73,7 +73,7 @@ Pengecualian ini dijaga di tiga lapis: `.gitignore` (repositori), `latoel_nexus.
 
 ## 3. Instalasi Installer Windows (Pengguna)
 
-1. **Unduh** `LatoelNexusSetup.exe` dari halaman **[Releases](https://github.com/latoel/Latoel-Nexus/releases)** repositori.
+1. **Unduh** `LatoelNexusSetup.exe` dari halaman **[Releases](https://github.com/latoel/latoel-nexus/releases)** repositori.
 2. **Jalankan installer.** Jika Windows SmartScreen menampilkan peringatan (installer belum ditandatangani secara digital), pilih **More info → Run anyway**.
 3. **Pilih lokasi instalasi.** Default: `C:\Users\<Nama>\AppData\Local\Latoel Nexus`. Lokasi ini sengaja per-pengguna agar `config\`, `memory\`, dan aset bisa ditulis tanpa hak admin. Klik **Next**.
 
@@ -135,7 +135,7 @@ Log runtime: `%LOCALAPPDATA%\LatoelNexus\logs\latoel_nexus.log` (rotating).
    ![Mesin & Penyedia AI](docs/images/Instalasi/06.png)
 
 2. Pilih **GEMINI LIVE** (disarankan), tempel API key Gemini Anda, lalu klik **SIMPAN & TERAPKAN**.
-   - Dapatkan key gratis di <https://aistudio.google.com/apikey>.
+   - Dapatkan key gratis di <https://aistudio.google.com/api-keys>.
    - Key disimpan terenkripsi (DPAPI di Windows) di `config\api_keys.json`; tidak pernah ditulis ke log.
 3. Tunggu status di bilah atas berubah dari **MEMULAI** → **MENDENGARKAN**. Setelah itu Anda bisa langsung bicara dalam Bahasa Indonesia.
 4. *(Opsional)* Pilih **RAKITAN SENDIRI** untuk memakai model lokal/offline (LLM kompatibel-OpenAI, STT Whisper, TTS Edge/Piper/ElevenLabs/System).
@@ -149,8 +149,8 @@ Panduan pemakaian lengkap: [`docs/PETUNJUK_PENGGUNAAN.md`](docs/PETUNJUK_PENGGUN
 Untuk pengguna teknis yang ingin menjalankan langsung dari repositori (tanpa installer):
 
 ```powershell
-git clone https://github.com/latoel/Latoel-Nexus.git "Latoel Nexsus"
-cd "Latoel Nexsus"
+git clone https://github.com/latoel/latoel-nexus.git
+cd
 
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe setup.py     # pasang dependensi + browser Playwright
@@ -301,7 +301,7 @@ Jalankan sebelum merilis:
 2. Buat repositori baru di GitHub (kosong, tanpa README/LICENSE), lalu:
    ```bat
    git branch -M main
-   git remote add origin https://github.com/latoel/Latoel-Nexus.git
+   git remote add origin https://github.com/latoel/latoel-nexus.git
    git push -u origin main
    ```
    *(Sesuaikan nama repositori bila berbeda; profil GitHub: <https://github.com/latoel>.)*

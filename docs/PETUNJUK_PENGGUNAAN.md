@@ -79,12 +79,12 @@ Masuk/keluar mode layar penuh (**F11**).
 Versi aplikasi, kredit pengembang (**Latoel Diningrat** — [github.com/latoel](https://github.com/latoel)), atribusi **Mark-LVIII (MARK 58)** oleh FatihMakes — CC BY-NC 4.0, dan tautan lisensi.
 
 ### PETUNJUK
-Panduan interaktif lima tab — **MULAI**, **SUARA**, **WHATSAPP**, **RISET & FILE**, **KEAMANAN** — dengan tombol **BACAKAN TOPIK INI** agar Latoel membacakannya.
+Panduan interaktif enam tab — **MULAI**, **SUARA**, **KEAHLIAN**, **WHATSAPP**, **RISET & FILE**, **KEAMANAN** — dengan tombol **BACAKAN TOPIK INI** agar Latoel membacakannya.
 
 ## 5. Setup pertama kali
 
 1. Saat dibuka tanpa API key, jendela **MESIN & PENYEDIA AI** muncul otomatis.
-2. Pilih **GEMINI LIVE**, tempel API key dari <https://aistudio.google.com/apikey>, klik **SIMPAN & TERAPKAN**.
+2. Pilih **GEMINI LIVE**, tempel API key dari <https://aistudio.google.com/api-keys>, klik **SIMPAN & TERAPKAN**.
 3. Tunggu status berubah dari **MEMULAI** menjadi **MENDENGARKAN**.
 4. *(Opsional)* Pilih **RAKITAN SENDIRI** untuk pipeline lokal/offline:
    - **LLM:** endpoint kompatibel-OpenAI (mis. Ollama/llama.cpp);

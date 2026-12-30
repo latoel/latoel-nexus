@@ -1,4 +1,4 @@
-# Changelog — Latoel Nexus
+﻿# Changelog — Latoel Nexus
 
 Semua perubahan penting pada Latoel Nexus dicatat di berkas ini.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/); versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
@@ -42,10 +42,21 @@ Rilis awal Latoel Nexus sebagai karya turunan **Mark-LVIII (MARK 58)** karya Fat
 - Modul pipeline konten Dikdaya/Studio Motion Grafis (`dikdaya_folder_konten`, `dikdaya_naskah_berita`, `naskah_srikandi`, `studio_motion_grafis`) serta folder `references/studio-motion-grafis/` dipisahkan dari repositori.
 - Berkas pribadi dan laporan audit internal dikeluarkan dari repositori.
 
+### Diperbaiki (Pra-Rilis v1.0.0)
+
+- **Pemutaran YouTube di layar HUD** (`actions/youtube_video.py`, `latoel_nexus.spec`): aksi `play` kini didelegasikan ke `actions.video_player` mode `display`, default region trending diubah ke `ID`, serta `PyQt6.QtMultimedia`, `PyQt6.QtMultimediaWidgets`, dan `yt_dlp` ditambahkan ke spesifikasi build PyInstaller.
+- **QR WhatsApp Bridge langsung tampil** (`core/bridge_manager.py`): menambahkan timer auto-flush 0,35 detik agar gambar QR segera ditampilkan tanpa menunggu baris log berikutnya.
+- **Panduan API Key Gemini sekali tampil** (`gui/providers_panel.py`): menambahkan kartu petunjuk singkat berisi link `Google AI Studio` (`api-keys`) yang otomatis hanya tampil pada pembukaan pertama.
+- **Kontras tombol SAWERAN** (`gui/overlays.py`): warna tombol diubah menjadi emas/amber kontras tinggi agar mudah terlihat di samping tombol `TUTUP`.
+- **Tata letak scroll PETUNJUK** (`gui/overlays.py`): tinggi area teks dibuat fleksibel (`QSizePolicy.Expanding`) agar tidak menabrak baris tombol bawah.
+- **Menu Pilih Folder** (`gui/widgets.py`): menghapus kata `koding` dari label pilihan folder.
+- **Fallback branding** (`core/edition.py`): memperbarui fallback nama aplikasi dan versi ke `Latoel Nexus`.
+- **Dokumentasi**: menyelaraskan link API key, jumlah tab **PETUNJUK** (6 tab), dan keterangan port dasbor ponsel di `docs/`.
+
 ### Catatan
 
 - Installer Windows belum ditandatangani secara digital (SmartScreen dapat menampilkan peringatan).
 - Platform resmi rilis: Windows 10/11 64-bit.
 - `whatsapp-bridge/whatsapp-bridge.exe` (±35,8 MB) disertakan sebagai biner siap pakai; kode sumber jembatan tidak berada di repositori ini.
 
-[1.0.0]: https://github.com/latoel/Latoel-Nexus/releases/tag/v1.0.0
+[1.0.0]: https://github.com/latoel/latoel-nexus/releases/tag/v1.0.0

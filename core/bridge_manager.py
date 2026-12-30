@@ -151,6 +151,7 @@ class WhatsAppBridgeManager:
         self._qr_matrix: list[list[int]] | None = None
         self._qr_art = ""
         self._qr_art_buf: list[str] = []
+        self._qr_flush_timer: threading.Timer | None = None
         self._qr_at = 0.0
         self._auto_attempts = 0
         self.reload_config()
@@ -318,24 +319,49 @@ class WhatsAppBridgeManager:
         return (bool(s) and any(c in s for c in _QR_BLOCKS)
                 and all(c in _QR_ART_CHARS for c in s))
 
+    def _schedule_qr_flush(self) -> None:
+        """Flush buffered QR lines shortly after the bridge stops printing them
+        so the QR appears immediately instead of blocking on the next log line."""
+        with self._lock:
+            t = self._qr_flush_timer
+            if t is not None:
+                try:
+                    t.cancel()
+                except Exception:
+                    pass
+            timer = threading.Timer(0.35, self._flush_qr_art)
+            timer.daemon = True
+            self._qr_flush_timer = timer
+            timer.start()
+
     def _take_qr_art(self, line: str) -> bool:
         """True when the line belongs to the QR picture and was buffered
         instead of logged: a half-block row, or an all-space row inside a
         run already started (quiet zone / white module rows — dropping
         those would punch holes in the matrix)."""
+        matched = False
         with self._lock:
             if self._qr_art_line(line):
                 self._qr_art_buf.append(line)
-                return True
-            if self._qr_art_buf and not line.strip():
+                matched = True
+            elif self._qr_art_buf and not line.strip():
                 self._qr_art_buf.append(line)
-                return True
-        return False
+                matched = True
+        if matched:
+            self._schedule_qr_flush()
+        return matched
 
     def _flush_qr_art(self) -> None:
         """A run of half-block lines ended — keep the art, parse the matrix,
         and raise the QR status so the user knows a scan is waiting."""
         with self._lock:
+            t = self._qr_flush_timer
+            self._qr_flush_timer = None
+            if t is not None and t is not threading.current_thread():
+                try:
+                    t.cancel()
+                except Exception:
+                    pass
             buf = self._qr_art_buf
             self._qr_art_buf = []
         if not buf:
@@ -416,6 +442,12 @@ class WhatsAppBridgeManager:
             self._qr_needed = False
             self._qr_matrix = None
             self._qr_art = ""
+            if self._qr_flush_timer is not None:
+                try:
+                    self._qr_flush_timer.cancel()
+                except Exception:
+                    pass
+                self._qr_flush_timer = None
             self._qr_art_buf = []
             self._qr_at = 0.0
             if not _auto:
@@ -542,8 +574,6 @@ class WhatsAppBridgeManager:
         try:
             for line in proc.stdout:
                 line = _ANSI_RE.sub("", line).rstrip("\r\n")
-                if not line:
-                    continue
                 if self._take_qr_art(line):
                     # QR half-blocks: captured for the QR window, never dumped
                     # line-by-line into the activity log (hundreds of lines).
