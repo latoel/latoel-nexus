@@ -13,6 +13,14 @@
 
 > **Catatan lisensi:** Latoel Nexus adalah karya turunan (*derivative work*) dari **Mark-LVIII (MARK 58)** karya **FatihMakes**, dirilis di bawah **Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)**. Penggunaan komersial tidak diizinkan tanpa izin tertulis dari pemilik hak cipta. Rincian atribusi dan perubahan ada di [ABOUT.md](ABOUT.md); teks lisensi ada di [LICENSE](LICENSE).
 
+<p align="center">
+  <a href="#instalasi-cepat"><strong>⬇ Download &amp; Install untuk Windows (v1.0.0)</strong></a>
+  &nbsp;·&nbsp;
+  <a href="PETUNJUK_RILIS_DAN_INSTALASI.md">📖 Panduan Instalasi</a>
+  &nbsp;·&nbsp;
+  <a href="#persiapan-pertama-kali">🔑 Cara Ambil API Key Gratis</a>
+</p>
+
 ![Halaman awal Latoel Nexus](<docs/images/01 Halaman Awal.png>)
 
 ---
@@ -23,7 +31,7 @@
 - [Fitur Unggulan](#fitur-unggulan)
 - [Tangkapan Layar](#tangkapan-layar)
 - [Persyaratan Sistem](#persyaratan-sistem)
-- [Instalasi Cepat](#instalasi-cepat)
+- [Download & Instalasi](#instalasi-cepat)
 - [Persiapan Pertama Kali](#persiapan-pertama-kali)
 - [Cara Menggunakan](#cara-menggunakan)
 - [Daftar Keahlian (Tool & Plugin)](#daftar-keahlian-tool--plugin)
