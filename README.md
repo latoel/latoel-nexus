@@ -10,6 +10,7 @@
 | **Lisensi** | CC BY-NC 4.0 — **non-komersial** (karya turunan Mark-LVIII / MARK 58) |
 | **Pengembang** | [Latoel Diningrat](https://github.com/latoel) (2027) |
 | **GitHub** | [@latoel](https://github.com/latoel) |
+| **Download** | [LatoelNexusSetup.exe (v1.0.0 — 188 MB)](https://github.com/latoel/latoel-nexus/releases/download/v1.0.0/LatoelNexusSetup.exe) |
 
 > **Catatan lisensi:** Latoel Nexus adalah karya turunan (*derivative work*) dari **Mark-LVIII (MARK 58)** karya **FatihMakes**, dirilis di bawah **Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)**. Penggunaan komersial tidak diizinkan tanpa izin tertulis dari pemilik hak cipta. Rincian atribusi dan perubahan ada di [ABOUT.md](ABOUT.md); teks lisensi ada di [LICENSE](LICENSE).
 
